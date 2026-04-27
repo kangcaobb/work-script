@@ -1,0 +1,5 @@
+fa = 63
+min = 551
+number = 10
+#Broyden_Iterations or Broyden_Iteraties
+bi = Broyden_Iteraties

@@ -1,0 +1,29 @@
+[
+    {
+        "f": 0.168,
+        "fa1": 0,
+        "name": "DG_C",
+        "mode": "auto",
+        "signal": 1,
+        "anfangs_path": "/media/kcao/5c71f109-e48e-45db-aecd-ae8f66cce0ce/Alchemistische_Transformation/Nonequilibrium_Self_Assembly/Miktoarm_Starlike_A2B2C/k_eq_1.0_and_chi_eq_162/Ns.eq.500_RK2_Method/f_eq_fa_eq_fc_eq_0.168/ε_eq_01over83/DG_C/Optimierung_DG_C_Symmetry/RK2_SCFT_Calculations",
+        "initial_i": 796
+    },
+    {
+        "f": 0.216,
+        "fa1": 0,
+        "name": "DG_C",
+        "mode": "auto",
+        "signal": 1,
+        "anfangs_path": "/media/kcao/5c71f109-e48e-45db-aecd-ae8f66cce0ce/Alchemistische_Transformation/Nonequilibrium_Self_Assembly/Miktoarm_Starlike_A2B2C/k_eq_1.0_and_chi_eq_162/Ns.eq.500_RK2_Method/f_eq_fa_eq_fc_eq_0.216/ε_eq_01over107/DG_C/Optimierung_DG_C_Symmetry/RK2_SCFT_Calculations",
+        "initial_i": 892
+    },
+    {
+        "f": 0.24,
+        "fa1": 0,
+        "name": "Q220",
+        "mode": "auto",
+        "signal": 1,
+        "anfangs_path": "/media/kcao/5c71f109-e48e-45db-aecd-ae8f66cce0ce/Alchemistische_Transformation/Nonequilibrium_Self_Assembly/Miktoarm_Starlike_A2B2C/k_eq_1.0_and_chi_eq_162/Ns.eq.500_RK2_Method/f_eq_fa_eq_fc_eq_0.240/ε_eq_01over119/Q220_I43d_Symmetry/Optimierung_Q220_I43d_Symmetry/RK2_SCFT_Calculations",
+        "initial_i": 842
+    }
+]

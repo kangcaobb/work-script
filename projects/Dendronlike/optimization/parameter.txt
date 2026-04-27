@@ -1,0 +1,4 @@
+size = Im3m
+min_size = 375
+number = 10
+optimization = Optimization_D6F_P_Im3m_Symmetry

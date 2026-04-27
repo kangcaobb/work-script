@@ -1,0 +1,288 @@
+{
+  "description": "个人Python函数库索引 - 让AI能够快速发现和使用已有函数",
+  "version": "1.0.0",
+  "last_updated": "2026-04-27",
+  "modules": {
+    "logging_utils": {
+      "description": "日志配置工具",
+      "functions": [
+        {
+          "name": "setup_logger",
+          "signature": "setup_logger(log_file=None, level=logging.INFO, mode='a')",
+          "description": "配置root logger，支持输出到控制台和文件",
+          "parameters": {
+            "log_file": "日志文件路径，None则只输出控制台",
+            "level": "日志级别，默认INFO",
+            "mode": "文件写入模式，默认追加"
+          },
+          "example": "setup_logger(Path(__file__).with_suffix('.log'))",
+          "tags": ["日志", "配置"]
+        }
+      ]
+    },
+    "gpu_utils": {
+      "description": "GPU管理工具",
+      "functions": [
+        {
+          "name": "get_best_available_gpu",
+          "signature": "get_best_available_gpu(candidate_gpus, memory_threshold=1000, util_threshold=30, wait_interval=60)",
+          "description": "自动轮询GPU列表，返回第一个空闲GPU的索引",
+          "parameters": {
+            "candidate_gpus": "候选GPU索引列表，按优先级排序",
+            "memory_threshold": "显存占用阈值(MB)",
+            "util_threshold": "GPU利用率阈值(%)",
+            "wait_interval": "检查间隔(秒)"
+          },
+          "returns": "int: 空闲GPU索引",
+          "example": "gpu_id = get_best_available_gpu([0, 1, 2, 3])",
+          "tags": ["GPU", "资源管理", "自动化"]
+        }
+      ]
+    },
+    "subprocess_utils": {
+      "description": "命令执行工具",
+      "functions": [
+        {
+          "name": "command_run",
+          "signature": "command_run(command: str, path: Path)",
+          "description": "同步执行shell命令，等待命令完成",
+          "parameters": {
+            "command": "要执行的命令字符串",
+            "path": "工作目录"
+          },
+          "example": "command_run('gcc main.c -o main && ./main', Path('/home/user/project'))",
+          "tags": ["命令", "同步执行"]
+        },
+        {
+          "name": "command_popen",
+          "signature": "command_popen(command: str, path: Path)",
+          "description": "异步执行shell命令，立即返回不等待",
+          "parameters": {
+            "command": "要执行的命令字符串",
+            "path": "工作目录"
+          },
+          "example": "command_popen('nohup ./long_task &', Path('/home/user/project'))",
+          "tags": ["命令", "异步执行"]
+        }
+      ]
+    },
+    "file_ops": {
+      "description": "文件操作工具",
+      "functions": [
+        {
+          "name": "copy_files",
+          "signature": "copy_files(source_folder, destination_folder)",
+          "description": "递归复制整个目录结构，保持相对路径",
+          "parameters": {
+            "source_folder": "源目录",
+            "destination_folder": "目标目录，不存在则自动创建"
+          },
+          "example": "copy_files('/data/exp1', '/backup/exp1')",
+          "tags": ["文件", "复制", "目录"]
+        },
+        {
+          "name": "copy_list_files",
+          "signature": "copy_list_files(source_dir, target_dir, files_to_copy)",
+          "description": "复制指定文件列表到目标目录",
+          "parameters": {
+            "source_dir": "源目录",
+            "target_dir": "目标目录",
+            "files_to_copy": "文件名列表"
+          },
+          "example": "copy_list_files('/data/src', '/data/dst', ['file1.dat', 'file2.dat'])",
+          "tags": ["文件", "复制", "批量"]
+        },
+        {
+          "name": "file_copy",
+          "signature": "file_copy(source_file, target_dir)",
+          "description": "复制单个文件到目标目录",
+          "parameters": {
+            "source_file": "源文件路径",
+            "target_dir": "目标目录"
+          },
+          "example": "file_copy('/data/source.dat', '/backup/')",
+          "tags": ["文件", "复制"]
+        },
+        {
+          "name": "rename_copy",
+          "signature": "rename_copy(reference_dir: Path, target_dir: Path, file_mapping)",
+          "description": "按映射关系复制并重命名文件",
+          "parameters": {
+            "reference_dir": "源目录",
+            "target_dir": "目标目录",
+            "file_mapping": "[(原文件名, 新文件名), ...]"
+          },
+          "example": "rename_copy('/src', '/dst', [('old.dat', 'new.dat')])",
+          "tags": ["文件", "复制", "重命名"]
+        },
+        {
+          "name": "delete_specific_files",
+          "signature": "delete_specific_files(folder_path: Path, file_names)",
+          "description": "删除目录及子目录中匹配的文件",
+          "parameters": {
+            "folder_path": "目标目录",
+            "file_names": "要删除的文件名列表"
+          },
+          "example": "delete_specific_files(Path('/project'), ['temp.dat', 'cache.txt'])",
+          "tags": ["文件", "删除", "批量"]
+        },
+        {
+          "name": "wait_for_file",
+          "signature": "wait_for_file(file_path: Path, *, interval=30, max_wait=None)",
+          "description": "阻塞等待文件出现",
+          "parameters": {
+            "file_path": "等待的文件路径",
+            "interval": "检查间隔(秒)",
+            "max_wait": "最大等待时间(秒)，None表示无限"
+          },
+          "example": "wait_for_file(Path('/data/result.dat'), interval=10)",
+          "tags": ["文件", "等待", "阻塞"]
+        }
+      ]
+    },
+    "text_utils": {
+      "description": "文本处理工具",
+      "functions": [
+        {
+          "name": "read_file",
+          "signature": "read_file(file_path: Path) -> dict",
+          "description": "读取参数文件返回键值对字典",
+          "parameters": {
+            "file_path": "参数文件路径"
+          },
+          "returns": "dict: 键值对字典",
+          "example": "params = read_file(Path('parameters.txt'))",
+          "tags": ["文件", "读取", "参数"]
+        },
+        {
+          "name": "update_line",
+          "signature": "update_line(lines: list, var_name: str, value)",
+          "description": "在行列表中更新指定变量的值",
+          "parameters": {
+            "lines": "文件行列表（原地修改）",
+            "var_name": "变量名",
+            "value": "新值"
+          },
+          "example": "update_line(lines, 'chi_ab', '80.0')",
+          "tags": ["文本", "修改", "变量"]
+        },
+        {
+          "name": "modify_line_by_index",
+          "signature": "modify_line_by_index(file_path: Path, line_index: int, new_content: str)",
+          "description": "修改文件中指定行的内容",
+          "parameters": {
+            "file_path": "文件路径",
+            "line_index": "行索引（从0开始）",
+            "new_content": "新内容"
+          },
+          "example": "modify_line_by_index(Path('config.c'), 5, 'chi_ab=80.0;')",
+          "tags": ["文件", "修改", "行"]
+        },
+        {
+          "name": "modify_file_value",
+          "signature": "modify_file_value(file_path: Path, i: float)",
+          "description": "修改文件第2行的数值",
+          "parameters": {
+            "file_path": "文件路径",
+            "i": "新数值"
+          },
+          "example": "modify_file_value(Path('parameters.dat'), 3.5)",
+          "tags": ["文件", "修改"]
+        }
+      ]
+    },
+    "scft_utils": {
+      "description": "SCFT自洽场论计算相关工具",
+      "functions": [
+        {
+          "name": "get_free_energy",
+          "signature": "get_free_energy(file_path) -> float",
+          "description": "从文件中提取自由能值",
+          "parameters": {
+            "file_path": "文件路径"
+          },
+          "returns": "float: 自由能值，未找到返回None",
+          "example": "energy = get_free_energy(Path('result.dat'))",
+          "tags": ["SCFT", "自由能", "解析"]
+        },
+        {
+          "name": "get_sym",
+          "signature": "get_sym(s, sym_map) -> list",
+          "description": "根据结构名称获取对称性信息",
+          "parameters": {
+            "s": "结构名称",
+            "sym_map": "结构名称到对称性的映射字典"
+          },
+          "returns": "list: [对称性名称, 优化名称]",
+          "example": "get_sym('Q220', {'Q220': ['Q220_I43d_Symmetry', 'Q220_I43d']})",
+          "tags": ["SCFT", "对称性"]
+        },
+        {
+          "name": "extract_grid_parameters",
+          "signature": "extract_grid_parameters(filename) -> tuple",
+          "description": "从文件名中提取网格参数",
+          "parameters": {
+            "filename": "包含网格信息的文件名"
+          },
+          "returns": "tuple: (nx, ny, nz)",
+          "example": "nx, ny, nz = extract_grid_parameters('grid_32_32_32.dat')",
+          "tags": ["SCFT", "网格", "解析"]
+        },
+        {
+          "name": "get_i_from_opt_size_file",
+          "signature": "get_i_from_opt_size_file(opt_size_file) -> float",
+          "description": "从优化尺寸文件中提取最优尺寸值",
+          "parameters": {
+            "opt_size_file": "优化尺寸文件路径"
+          },
+          "returns": "float: 最优尺寸值",
+          "example": "i = get_i_from_opt_size_file(Path('size_and_free_energy.dat'))",
+          "tags": ["SCFT", "优化", "尺寸"]
+        },
+        {
+          "name": "format_energy_output",
+          "signature": "format_energy_output(energy: float) -> str",
+          "description": "根据能量值大小选择合适的输出格式",
+          "parameters": {
+            "energy": "能量值"
+          },
+          "returns": "str: 格式化后的能量字符串",
+          "example": "formatted = format_energy_output(-123.456)",
+          "tags": ["SCFT", "格式化", "能量"]
+        },
+        {
+          "name": "modify_optimization_file_unified",
+          "signature": "modify_optimization_file_unified(file_path, start, end, mode='size', **kwargs)",
+          "description": "统一的优化文件修改函数，支持多种模式",
+          "parameters": {
+            "file_path": "文件路径",
+            "start": "起始值",
+            "end": "结束值",
+            "mode": "修改模式: 'size', 'boundary', 'grid'",
+            "**kwargs": "其他参数如f, name, nx, ny, nz等"
+          },
+          "example": "modify_optimization_file_unified(Path('opt.c'), 370, 381, mode='size')",
+          "tags": ["SCFT", "优化", "文件修改"]
+        }
+      ]
+    }
+  },
+  "quick_reference": {
+    "文件复制": ["copy_files", "copy_list_files", "file_copy", "rename_copy"],
+    "文件删除": ["delete_specific_files"],
+    "文件等待": ["wait_for_file"],
+    "命令执行": ["command_run", "command_popen"],
+    "GPU管理": ["get_best_available_gpu"],
+    "日志配置": ["setup_logger"],
+    "文本处理": ["read_file", "update_line", "modify_line_by_index", "modify_file_value"],
+    "SCFT计算": ["get_free_energy", "get_sym", "extract_grid_parameters", "get_i_from_opt_size_file", "format_energy_output", "modify_optimization_file_unified"]
+  },
+  "usage_examples": {
+    "basic_import": "from parent_pkg import copy_files, setup_logger",
+    "alias_import": "import parent_pkg as pk",
+    "setup_and_copy": "setup_logger()\ncopy_files('/data/src', '/backup/dst')",
+    "gpu_selection": "gpu_id = get_best_available_gpu([0, 1, 2, 3])\nprint(f'Using GPU {gpu_id}')",
+    "file_operations": "copy_list_files('/src', '/dst', ['a.dat', 'b.dat'])\nrename_copy('/src', '/dst', [('old.dat', 'new.dat')])",
+    "scft_workflow": "energy = get_free_energy(Path('result.dat'))\nformatted = format_energy_output(energy)"
+  }
+}
